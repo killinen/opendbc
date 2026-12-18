@@ -1,0 +1,167 @@
+VERSION ""
+
+NS_ :
+
+BS_:
+
+BU_: CAN_Host INTERCEPTOR STM32G474_TRQI
+
+BO_ 513 GAS_SENSOR: 6 INTERCEPTOR
+ SG_ INTERCEPTOR_GAS : 7|16@0+ (0.05,-25) [0|1] "" CAN_Host
+ SG_ INTERCEPTOR_GAS2 : 23|16@0+ (0.1,-25) [0|1] "" CAN_Host
+ SG_ STATE : 39|4@0+ (1,0) [0|15] "" CAN_Host
+ SG_ COUNTER_PEDAL : 35|4@0+ (1,0) [0|15] "" CAN_Host
+ SG_ CHECKSUM_PEDAL : 47|8@0+ (1,0) [0|255] "" CAN_Host
+
+BO_ 576 TRQI_AdcStatus: 8 STM32G474_TRQI
+ SG_ ADC1_Raw : 0|12@1+ (1,0) [0|4095] "code" CAN_Host
+ SG_ ADC2_Raw : 12|12@1+ (1,0) [0|4095] "code" CAN_Host
+ SG_ ADC3_Raw : 24|12@1+ (1,0) [0|4095] "code" CAN_Host
+ SG_ ADC4_Raw : 36|12@1+ (1,0) [0|4095] "code" CAN_Host
+ SG_ ADC5_Raw : 48|12@1+ (1,0) [0|4095] "code" CAN_Host
+ SG_ SNR_Passthrough_Requested : 60|1@1+ (1,0) [0|1] "" CAN_Host
+ SG_ SNR_Passthrough_Active : 61|1@1+ (1,0) [0|1] "" CAN_Host
+ SG_ SNR_Passthrough_Pending : 62|1@1+ (1,0) [0|1] "" CAN_Host
+
+BO_ 577 TRQI_IOStatus: 8 STM32G474_TRQI
+ SG_ DAC1_Code : 0|12@1+ (1,0) [0|4095] "code" CAN_Host
+ SG_ DAC2_Code : 12|12@1+ (1,0) [0|4095] "code" CAN_Host
+ SG_ EPS_VREF : 24|12@1+ (0.00125,0) [0|5.11875] "V" CAN_Host
+ SG_ REL_State : 36|1@1+ (1,0) [0|1] "" CAN_Host
+ SG_ RELE_State : 37|1@1+ (1,0) [0|1] "" CAN_Host
+ SG_ RC_Minus : 38|1@1+ (1,0) [0|1] "" CAN_Host
+ SG_ RC_Plus : 39|1@1+ (1,0) [0|1] "" CAN_Host
+ SG_ Delta_Dlc_Error : 40|1@1+ (1,0) [0|1] "" CAN_Host
+ SG_ Delta_Mismatch_Error : 41|1@1+ (1,0) [0|1] "" CAN_Host
+ SG_ Delta_Checksum_Error : 42|1@1+ (1,0) [0|1] "" CAN_Host
+ SG_ CAN_WDG_TIMO : 43|1@1+ (1,0) [0|1] "" CAN_Host
+ SG_ IOStatus_Counter : 44|4@1+ (1,0) [0|15] "" CAN_Host
+ SG_ SNR_Pair_Error : 48|1@1+ (1,0) [0|1] "" CAN_Host
+ SG_ EPS_Pair_Error : 49|1@1+ (1,0) [0|1] "" CAN_Host
+ SG_ Delta_Counter_Error : 50|1@1+ (1,0) [0|1] "" CAN_Host
+ SG_ Output_Range_Error : 51|1@1+ (1,0) [0|1] "" CAN_Host
+ SG_ DAC_FB_Error : 52|1@1+ (1,0) [0|1] "" CAN_Host
+ SG_ RC_State_Error : 53|1@1+ (1,0) [0|1] "" CAN_Host
+ SG_ TorqueCal_Valid : 54|1@1+ (1,0) [0|1] "" CAN_Host
+ SG_ TorqueCal_Active : 55|1@1+ (1,0) [0|1] "" CAN_Host
+ SG_ IOStatus_Checksum : 56|8@1+ (1,0) [0|255] "" CAN_Host
+
+BO_ 578 TRQI_FaultStatus: 8 STM32G474_TRQI
+ SG_ Immediate_Disengage_Error : 0|1@1+ (1,0) [0|1] "" CAN_Host
+ SG_ Any_TRQI_Limit : 1|1@1+ (1,0) [0|1] "" CAN_Host
+ SG_ Diagnostic_Safe_State_Pending : 2|1@1+ (1,0) [0|1] "" CAN_Host
+ SG_ NonImmediate_Disengage_Pending : 3|1@1+ (1,0) [0|1] "" CAN_Host
+ SG_ Transient_Error_Hold : 4|1@1+ (1,0) [0|1] "" CAN_Host
+ SG_ Commanded_Safe_State : 5|1@1+ (1,0) [0|1] "" CAN_Host
+ SG_ CAN_Error : 6|1@1+ (1,0) [0|1] "" CAN_Host
+ SG_ NonImmediate_Disengage_Error : 7|1@1+ (1,0) [0|1] "" CAN_Host
+ SG_ Watchdog_Timeout_Error : 8|1@1+ (1,0) [0|1] "" CAN_Host
+ SG_ Abs_Dlc_Error : 9|1@1+ (1,0) [0|1] "" CAN_Host
+ SG_ Abs_Mode_Error : 10|1@1+ (1,0) [0|1] "" CAN_Host
+ SG_ Delta_Dlc_Error_Detail : 11|1@1+ (1,0) [0|1] "" CAN_Host
+ SG_ Delta_Mismatch_Error_Detail : 12|1@1+ (1,0) [0|1] "" CAN_Host
+ SG_ Delta_Checksum_Error_Detail : 13|1@1+ (1,0) [0|1] "" CAN_Host
+ SG_ Delta_Counter_Error_Detail : 14|1@1+ (1,0) [0|1] "" CAN_Host
+ SG_ Delta_Mode_Error : 15|1@1+ (1,0) [0|1] "" CAN_Host
+ SG_ Torque_Dlc_Error : 16|1@1+ (1,0) [0|1] "" CAN_Host
+ SG_ Torque_Checksum_Error : 17|1@1+ (1,0) [0|1] "" CAN_Host
+ SG_ Torque_Complement_Error : 18|1@1+ (1,0) [0|1] "" CAN_Host
+ SG_ Torque_Counter_Error : 19|1@1+ (1,0) [0|1] "" CAN_Host
+ SG_ Torque_Stale_Speed_Error : 20|1@1+ (1,0) [0|1] "" CAN_Host
+ SG_ Torque_Sign_Flip_Error : 21|1@1+ (1,0) [0|1] "" CAN_Host
+ SG_ Torque_Step_Error : 22|1@1+ (1,0) [0|1] "" CAN_Host
+ SG_ SNR_Pair_Error_Detail : 23|1@1+ (1,0) [0|1] "" CAN_Host
+ SG_ EPS_Pair_Error_Detail : 24|1@1+ (1,0) [0|1] "" CAN_Host
+ SG_ DAC_FB_Error_Detail : 25|1@1+ (1,0) [0|1] "" CAN_Host
+ SG_ RC_State_Error_Detail : 26|1@1+ (1,0) [0|1] "" CAN_Host
+ SG_ CAN_RX_FIFO_Lost_Error : 27|1@1+ (1,0) [0|1] "" CAN_Host
+ SG_ CAN_Controller_Error : 28|1@1+ (1,0) [0|1] "" CAN_Host
+ SG_ CAN_TX_Drop_Error : 29|1@1+ (1,0) [0|1] "" CAN_Host
+ SG_ CAN_RX_Overrun_Error : 30|1@1+ (1,0) [0|1] "" CAN_Host
+ SG_ CAN_Bus_Off_Error : 31|1@1+ (1,0) [0|1] "" CAN_Host
+ SG_ DAC_Output_Clamp_Limit : 32|1@1+ (1,0) [0|1] "" CAN_Host
+ SG_ Torque_Demand_Clamp_Limit : 33|1@1+ (1,0) [0|1] "" CAN_Host
+ SG_ Delta_Demand_Clamp_Limit : 34|1@1+ (1,0) [0|1] "" CAN_Host
+ SG_ Abs_DAC_Code_Clamp_Limit : 35|1@1+ (1,0) [0|1] "" CAN_Host
+ SG_ Abs_Midpoint_Clamp_Limit : 36|1@1+ (1,0) [0|1] "" CAN_Host
+ SG_ OP_Steer_Delta_Up_Limit : 37|1@1+ (1,0) [0|1] "" CAN_Host
+ SG_ OP_Steer_Delta_Down_Limit : 38|1@1+ (1,0) [0|1] "" CAN_Host
+ SG_ OP_Steer_Max_Limit : 39|1@1+ (1,0) [0|1] "" CAN_Host
+ SG_ OP_OutTq_Limit : 40|1@1+ (1,0) [0|1] "" CAN_Host
+ SG_ Host_Command_Limited : 41|1@1+ (1,0) [0|1] "" CAN_Host
+ SG_ FaultStatus_Counter : 48|8@1+ (1,0) [0|255] "" CAN_Host
+ SG_ FaultStatus_Checksum : 56|8@1+ (1,0) [0|255] "" CAN_Host
+
+BO_ 579 TRQI_VoltageStatus: 8 STM32G474_TRQI
+ SG_ SNR1_VIN : 0|12@1+ (0.00125,0) [0|5.11875] "V" CAN_Host
+ SG_ SNR2_VIN : 12|12@1+ (0.00125,0) [0|5.11875] "V" CAN_Host
+ SG_ EPS1_VIN : 24|12@1+ (0.00125,0) [0|5.11875] "V" CAN_Host
+ SG_ EPS2_VIN : 36|12@1+ (0.00125,0) [0|5.11875] "V" CAN_Host
+ SG_ VoltageStatus_Counter : 48|8@1+ (1,0) [0|255] "" CAN_Host
+ SG_ VoltageStatus_Checksum : 56|8@1+ (1,0) [0|255] "" CAN_Host
+
+BO_ 580 TRQI_TorqueMapDebug: 8 STM32G474_TRQI
+ SG_ MapDebug_Speed : 0|16@1+ (0.1,0) [0|6553.5] "km/h" CAN_Host
+ SG_ MapDebug_OutputTorque : 16|16@1- (1,0) [-32768|32767] "Ncm" CAN_Host
+ SG_ MapDebug_InputTorque : 32|16@1- (1,0) [-32768|32767] "Ncm" CAN_Host
+ SG_ MapDebug_SpeedBin_Lower : 48|3@1+ (1,0) [0|7] "" CAN_Host
+ SG_ MapDebug_SpeedBin_Upper : 51|3@1+ (1,0) [0|7] "" CAN_Host
+ SG_ MapDebug_Valid : 54|1@1+ (1,0) [0|1] "" CAN_Host
+ SG_ MapDebug_Torque_Clipped : 55|1@1+ (1,0) [0|1] "" CAN_Host
+ SG_ MapDebug_TorquePoint_Upper : 56|5@1+ (1,0) [0|31] "" CAN_Host
+ SG_ MapDebug_Torque_Extrapolated : 61|1@1+ (1,0) [0|1] "" CAN_Host
+ SG_ MapDebug_Speed_Extrapolated : 62|1@1+ (1,0) [0|1] "" CAN_Host
+ SG_ MapDebug_Cell_Calibrated : 63|1@1+ (1,0) [0|1] "" CAN_Host
+
+BO_ 581 TRQI_McuStatus: 8 STM32G474_TRQI
+ SG_ Mcu_Temperature : 0|16@1- (0.1,0) [-3276.8|3276.7] "degC" CAN_Host
+ SG_ Mcu_Temp_Raw : 16|16@1+ (1,0) [0|65535] "code" CAN_Host
+ SG_ McuTemp_Valid : 32|1@1+ (1,0) [0|1] "" CAN_Host
+ SG_ High_Temp_Error : 33|1@1+ (1,0) [0|1] "" CAN_Host
+ SG_ High_Temp_Disengage_Pending : 34|1@1+ (1,0) [0|1] "" CAN_Host
+ SG_ ADC_Background_Active : 35|1@1+ (1,0) [0|1] "" CAN_Host
+ SG_ MCU_VDDA_Warn : 36|1@1+ (1,0) [0|1] "" CAN_Host
+ SG_ MCU_Reset_Cause : 37|3@1+ (1,0) [0|7] "" CAN_Host
+ SG_ Main_Loop_Max_Interval : 40|8@1+ (1,0) [0|255] "ms" CAN_Host
+ SG_ McuStatus_Counter : 48|8@1+ (1,0) [0|255] "" CAN_Host
+ SG_ McuStatus_Checksum : 56|8@1+ (1,0) [0|255] "" CAN_Host
+
+BO_ 582 TRQI_SafetyStatus: 8 STM32G474_TRQI
+ SG_ Brake_DCT2_Act : 0|2@1+ (1,0) [0|3] "" CAN_Host
+ SG_ Brake_EMS2_Act : 2|2@1+ (1,0) [0|3] "" CAN_Host
+ SG_ Brake_Active : 4|1@1+ (1,0) [0|1] "" CAN_Host
+ SG_ Brake_Both_Recent : 5|1@1+ (1,0) [0|1] "" CAN_Host
+ SG_ Brake_Mismatch : 6|1@1+ (1,0) [0|1] "" CAN_Host
+ SG_ Brake_Any_Recent : 7|1@1+ (1,0) [0|1] "" CAN_Host
+ SG_ Brake_DCT2_Age : 8|8@1+ (1,0) [0|255] "ms" CAN_Host
+ SG_ Brake_EMS2_Age : 16|8@1+ (1,0) [0|255] "ms" CAN_Host
+ SG_ Brake_Pending_Elapsed : 24|8@1+ (1,0) [0|255] "ms" CAN_Host
+ SG_ Brake_Disengage_Delay : 32|8@1+ (10,0) [0|2550] "ms" CAN_Host
+ SG_ Brake_Disengage_Pending : 40|1@1+ (1,0) [0|1] "" CAN_Host
+ SG_ Brake_Disengage_Forced : 41|1@1+ (1,0) [0|1] "" CAN_Host
+ SG_ SafetyStatus_Counter : 48|8@1+ (1,0) [0|255] "" CAN_Host
+ SG_ SafetyStatus_Checksum : 56|8@1+ (1,0) [0|255] "" CAN_Host
+
+BO_ 1593 TRQI_FirmwareInfo: 8 STM32G474_TRQI
+ SG_ Update_Protocol_Version : 0|8@1+ (1,0) [0|255] "" CAN_Host
+ SG_ TRQI_Product_ID : 8|32@1+ (1,0) [0|4294967295] "" CAN_Host
+ SG_ Firmware_Major : 40|8@1+ (1,0) [0|255] "" CAN_Host
+ SG_ Firmware_Minor : 48|8@1+ (1,0) [0|255] "" CAN_Host
+ SG_ Firmware_Patch : 56|8@1+ (1,0) [0|255] "" CAN_Host
+
+BO_ 1594 TRQI_UpdateInfo: 8 STM32G474_TRQI
+ SG_ Bootloader_Major : 0|8@1+ (1,0) [0|255] "" CAN_Host
+ SG_ Active_Slot : 8|8@1+ (1,0) [0|2] "" CAN_Host
+ SG_ Trial_State : 16|1@1+ (1,0) [0|1] "" CAN_Host
+ SG_ Confirmed_State : 17|1@1+ (1,0) [0|1] "" CAN_Host
+ SG_ Update_Supported_Flag : 18|1@1+ (1,0) [0|1] "" CAN_Host
+ SG_ Update_Supported : 24|8@1+ (1,0) [0|1] "" CAN_Host
+ SG_ Firmware_Build_Identity : 32|32@1+ (1,0) [0|4294967295] "" CAN_Host
+
+BO_ 1595 TRQI_UpdateCompatibility: 8 STM32G474_TRQI
+ SG_ Bootloader_Version : 0|32@1+ (1,0) [0|4294967295] "" CAN_Host
+ SG_ Security_Version : 32|32@1+ (1,0) [0|4294967295] "" CAN_Host
+
+BO_ 1596 TRQI_BootDiagnostic: 8 STM32G474_TRQI
+ SG_ Last_Boot_Error : 0|32@1+ (1,0) [0|4294967295] "" CAN_Host
+ SG_ Reset_Flags : 32|32@1+ (1,0) [0|4294967295] "" CAN_Host
