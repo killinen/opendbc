@@ -7,6 +7,7 @@ from opendbc.car.carlog import carlog
 from opendbc.car.structs import CarParams, CarParamsT
 from opendbc.car.fingerprints import eliminate_incompatible_cars, all_legacy_fingerprint_cars
 from opendbc.car.fw_versions import ObdCallback, get_fw_versions_ordered, get_present_ecus, match_fw_to_car
+from opendbc.car.i30.fingerprints import TRQI_ID, match_i30
 from opendbc.car.mock.values import CAR as MOCK
 from opendbc.car.values import BRANDS
 from opendbc.car.vin import get_vin, is_valid_vin, VIN_UNKNOWN
@@ -41,6 +42,7 @@ interfaces = load_interfaces(interface_names)
 
 def can_fingerprint(can_recv: CanRecvCallable) -> tuple[str | None, dict[int, dict]]:
   finger = gen_empty_fingerprint()
+  trqi_identities: set[bytes] = set()
   candidate_cars = {i: all_legacy_fingerprint_cars() for i in [0, 1]}  # attempt fingerprint on both bus 0 and 1
   frame = 0
   car_fingerprint = None
@@ -57,6 +59,8 @@ def can_fingerprint(can_recv: CanRecvCallable) -> tuple[str | None, dict[int, di
           if can.src not in finger:
             finger[can.src] = {}
           finger[can.src][can.address] = len(can.dat)
+          if can.src == 1 and can.address == TRQI_ID:
+            trqi_identities.add(bytes(can.dat))
 
         for b in candidate_cars:
           # Ignore extended messages and VIN query response.
@@ -77,7 +81,7 @@ def can_fingerprint(can_recv: CanRecvCallable) -> tuple[str | None, dict[int, di
 
       frame += 1
 
-  return car_fingerprint, finger
+  return car_fingerprint or match_i30(finger, trqi_identities), finger
 
 
 # **** for use live only ****
